@@ -1,4 +1,3 @@
-
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) entry.target.classList.add("visible");
@@ -15,6 +14,59 @@ document.querySelectorAll(".hero-title-line").forEach((line) => {
     ).join("")}</span>`
   ).join(" ");
 });
+
+// --- NEW: Load Events from data/events.json ---
+async function loadEvents() {
+  const container = document.getElementById("events-grid");
+  if (!container) return;
+
+  try {
+    const res = await fetch("data/events.json");
+    if (!res.ok) throw new Error(`Failed to load events (${res.status})`);
+    const events = await res.json();
+
+    container.innerHTML = events.map((ev) => `
+      <article class="reveal rounded-3xl border border-slate-100 bg-white p-8 shadow-sm">
+        <p class="text-xs font-bold tracking-widest ${ev.upcoming ? "text-blue-700" : "text-slate-400"} uppercase">
+          ${ev.date}
+        </p>
+        <h3 class="mt-4 text-2xl font-bold">${ev.title}</h3>
+        <p class="mt-3 text-slate-600 text-sm leading-relaxed">${ev.description}</p>
+      </article>
+    `).join("");
+
+    container.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  } catch (error) {
+    console.error("Error loading events:", error);
+  }
+}
+
+// --- NEW: Load Photos from data/photos.json ---
+async function loadPhotos() {
+  const container = document.getElementById("photos-grid");
+  if (!container) return;
+
+  try {
+    const res = await fetch("data/photos.json");
+    if (!res.ok) throw new Error(`Failed to load photos (${res.status})`);
+    const photos = await res.json();
+
+    container.innerHTML = photos.map((photo) => `
+      <img
+        src="${photo.src}"
+        alt="${photo.alt || "IEEE IGIT Sarang event photo"}"
+        class="reveal aspect-[4/3] w-full rounded-3xl object-cover"
+      />
+    `).join("");
+
+    container.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  } catch (error) {
+    console.error("Error loading photos:", error);
+  }
+}
+
+loadEvents();
+loadPhotos();
 
 const SHEET_ENDPOINT =
   "https://script.google.com/macros/s/AKfycbycwU3B7_lK0T9VYurRWJYu8oI67_Sh0tRnAbFQ1he87wjhSob9At1deaFFMODjnmmFrA/exec";
