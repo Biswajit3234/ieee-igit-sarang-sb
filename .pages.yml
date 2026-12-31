@@ -1,0 +1,32 @@
+media:
+  input: image
+  output: image
+content:
+  - name: events
+    label: Events and notices
+    type: file
+    path: data/events.json
+    format: json
+    fields:
+      - name: items
+        label: Events
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: date, label: Date (used for sorting), type: date, required: true }
+          - { name: date_label, label: Date text to show (optional), type: string }
+          - { name: description, label: Details, type: text }
+  - name: photos
+    label: Photos
+    type: file
+    path: data/photos.json
+    format: json
+    fields:
+      - name: items
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Picture, type: image, required: true }
+          - { name: caption, label: Caption, type: string, required: true }
