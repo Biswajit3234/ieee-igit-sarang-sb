@@ -15,7 +15,7 @@ document.querySelectorAll(".hero-title-line").forEach((line) => {
   ).join(" ");
 });
 
-// --- NEW: Load Events from data/events.json ---
+// --- Load Events from data/events.json ---
 async function loadEvents() {
   const container = document.getElementById("events-grid");
   if (!container) return;
@@ -23,25 +23,54 @@ async function loadEvents() {
   try {
     const res = await fetch("data/events.json");
     if (!res.ok) throw new Error(`Failed to load events (${res.status})`);
-    const events = await res.json();
+    const data = await res.json();
+    const events = Array.isArray(data.items) ? data.items : [];
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 
-    container.innerHTML = events.map((ev) => `
-      <article class="reveal rounded-3xl border border-slate-100 bg-white p-8 shadow-sm">
-        <p class="text-xs font-bold tracking-widest ${ev.upcoming ? "text-blue-700" : "text-slate-400"} uppercase">
-          ${ev.date}
-        </p>
-        <h3 class="mt-4 text-2xl font-bold">${ev.title}</h3>
-        <p class="mt-3 text-slate-600 text-sm leading-relaxed">${ev.description}</p>
-      </article>
-    `).join("");
+    container.replaceChildren();
 
-    container.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    if (events.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "text-slate-500 text-sm";
+      empty.textContent = "No events to display yet.";
+      container.appendChild(empty);
+      return;
+    }
+
+    events
+      .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
+      .forEach((ev) => {
+        const card = document.createElement("article");
+        card.className = "reveal rounded-3xl border border-slate-100 bg-white p-8 shadow-sm";
+
+        const dateEl = document.createElement("p");
+        const isUpcoming = ev.date && ev.date >= today;
+        dateEl.className = `text-xs font-bold tracking-widest ${isUpcoming ? "text-blue-700" : "text-slate-400"} uppercase`;
+        dateEl.textContent = ev.date_label || ev.date || "";
+
+        const titleEl = document.createElement("h3");
+        titleEl.className = "mt-4 text-2xl font-bold";
+        titleEl.textContent = ev.title || "";
+
+        const descEl = document.createElement("p");
+        descEl.className = "mt-3 text-slate-600 text-sm leading-relaxed";
+        descEl.textContent = ev.description || "";
+
+        card.append(dateEl, titleEl, descEl);
+        container.appendChild(card);
+        observer.observe(card);
+      });
   } catch (error) {
     console.error("Error loading events:", error);
+    const msg = document.createElement("p");
+    msg.className = "text-slate-500 text-sm";
+    msg.textContent = "Unable to load events right now.";
+    container.replaceChildren(msg);
   }
 }
 
-// --- NEW: Load Photos from data/photos.json ---
+// --- Load Photos from data/photos.json ---
 async function loadPhotos() {
   const container = document.getElementById("photos-grid");
   if (!container) return;
@@ -49,19 +78,34 @@ async function loadPhotos() {
   try {
     const res = await fetch("data/photos.json");
     if (!res.ok) throw new Error(`Failed to load photos (${res.status})`);
-    const photos = await res.json();
+    const data = await res.json();
+    const photos = Array.isArray(data.items) ? data.items : [];
 
-    container.innerHTML = photos.map((photo) => `
-      <img
-        src="${photo.src}"
-        alt="${photo.alt || "IEEE IGIT Sarang event photo"}"
-        class="reveal aspect-[4/3] w-full rounded-3xl object-cover"
-      />
-    `).join("");
+    container.replaceChildren();
 
-    container.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    if (photos.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "text-slate-500 text-sm";
+      empty.textContent = "No photos to display yet.";
+      container.appendChild(empty);
+      return;
+    }
+
+    photos.forEach((photo) => {
+      if (!photo.image) return;
+      const img = document.createElement("img");
+      img.src = photo.image;
+      img.alt = photo.caption || "IEEE IGIT Sarang event photo";
+      img.className = "reveal aspect-[4/3] w-full rounded-3xl object-cover";
+      container.appendChild(img);
+      observer.observe(img);
+    });
   } catch (error) {
     console.error("Error loading photos:", error);
+    const msg = document.createElement("p");
+    msg.className = "text-slate-500 text-sm";
+    msg.textContent = "Unable to load event photos right now.";
+    container.replaceChildren(msg);
   }
 }
 
