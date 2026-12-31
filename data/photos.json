@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "image": "image/IMG1.jpg",
+      "caption": "Event photo 1"
+    },
+    {
+      "image": "image/IMG2.jpg",
+      "caption": "Event photo 2"
+    },
+    {
+      "image": "image/IMG3.jpg",
+      "caption": "Event photo 3"
+    },
+    {
+      "image": "image/IMG4.jpg",
+      "caption": "Event photo 4"
+    },
+    {
+      "image": "image/IMG5.jpg",
+      "caption": "Event photo 5"
+    },
+    {
+      "image": "image/IMG6.jpg",
+      "caption": "Event photo 6"
+    }
+  ]
+}

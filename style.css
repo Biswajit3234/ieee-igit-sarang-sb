@@ -1,0 +1,5 @@
+body{font-family:"Plus Jakarta Sans",sans-serif}
+.title{background:linear-gradient(90deg,#005a92,#00a3ff,#16c24b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-block;padding:.8rem 1.8rem;border-radius:99px;background:#003b95;color:#fff;font-weight:600}
+.card{border:1px solid #e2e8f0;border-radius:1.25rem;padding:1.5rem;background:#fff}
+.field{display:block;width:100%;margin-top:.4rem;border:1px solid #cbd5e1;border-radius:.75rem;padding:.7rem}
