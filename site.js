@@ -173,3 +173,118 @@ document.getElementById("request-form").addEventListener("submit", async (event)
     submitButton.disabled = false;
   }
 });
+
+// --- Lazy auto-scroll (slow continuous scroll that pauses on user input) ---
+(function initLazyScroll() {
+  const toggleBtn = document.getElementById("lazy-scroll-toggle");
+  const iconEl = document.getElementById("lazy-scroll-icon");
+  const labelEl = document.getElementById("lazy-scroll-label");
+  if (!toggleBtn) return;
+
+  const SPEED_PX_PER_SEC = 45;
+  const AUTO_START_DELAY_MS = 2000;
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const scrollKeys = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "]);
+
+  let isScrolling = false;
+  let userInteracted = false;
+  let rafId = null;
+  let startTimer = null;
+  let lastTime = 0;
+  let virtualY = window.scrollY;
+
+  function updateButton() {
+    toggleBtn.setAttribute("aria-pressed", String(isScrolling));
+    if (iconEl) iconEl.textContent = isScrolling ? "⏸" : "▶";
+    if (labelEl) labelEl.textContent = isScrolling ? "Pause Scroll" : "Lazy Scroll";
+  }
+
+  function stopLazyScroll() {
+    if (startTimer !== null) {
+      clearTimeout(startTimer);
+      startTimer = null;
+    }
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    isScrolling = false;
+    updateButton();
+  }
+
+  function maxScrollY() {
+    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
+
+  function step(now) {
+    if (!isScrolling) return;
+    const dt = Math.min((now - lastTime) / 1000, 0.1);
+    lastTime = now;
+
+    const maxY = maxScrollY();
+    if (virtualY >= maxY - 1) {
+      stopLazyScroll();
+      return;
+    }
+
+    virtualY = Math.min(maxY, virtualY + SPEED_PX_PER_SEC * dt);
+    window.scrollTo({ top: virtualY, behavior: "instant" });
+    rafId = requestAnimationFrame(step);
+  }
+
+  function startLazyScroll() {
+    if (startTimer !== null) {
+      clearTimeout(startTimer);
+      startTimer = null;
+    }
+    if (window.scrollY >= maxScrollY() - 2) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    virtualY = window.scrollY;
+    lastTime = performance.now();
+    isScrolling = true;
+    updateButton();
+    rafId = requestAnimationFrame(step);
+  }
+
+  toggleBtn.addEventListener("click", () => {
+    userInteracted = true;
+    if (isScrolling) {
+      stopLazyScroll();
+    } else {
+      startLazyScroll();
+    }
+  });
+
+  function onUserInteract(event) {
+    if (toggleBtn.contains(event.target)) return;
+    userInteracted = true;
+    if (isScrolling || startTimer !== null) stopLazyScroll();
+  }
+
+  window.addEventListener("wheel", onUserInteract, { passive: true });
+  window.addEventListener("touchstart", onUserInteract, { passive: true });
+  window.addEventListener("pointerdown", onUserInteract, { passive: true });
+  window.addEventListener("keydown", (event) => {
+    if (scrollKeys.has(event.key) || ["INPUT", "TEXTAREA", "SELECT"].includes(event.target.tagName)) {
+      userInteracted = true;
+      if (isScrolling || startTimer !== null) stopLazyScroll();
+    }
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      userInteracted = true;
+      stopLazyScroll();
+    });
+  });
+
+  updateButton();
+
+  if (!prefersReducedMotion) {
+    startTimer = setTimeout(() => {
+      startTimer = null;
+      if (!userInteracted) startLazyScroll();
+    }, AUTO_START_DELAY_MS);
+  }
+})();
