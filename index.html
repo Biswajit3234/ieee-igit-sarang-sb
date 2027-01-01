@@ -46,26 +46,26 @@
 
     <main>
         <section id="home"
-            class="relative min-h-[82vh] flex flex-col items-center justify-center px-6 text-center overflow-hidden">
+            class="relative isolate min-h-[82vh] flex flex-col items-center justify-center px-6 text-center overflow-hidden">
             <div
-                class="hero-shape pointer-events-none absolute top-14 left-[12%] w-16 h-16 rounded-full border border-slate-200/80">
+                class="hero-shape pointer-events-none z-0 absolute top-14 left-[12%] w-16 h-16 rounded-full border border-slate-200/80">
             </div>
             <div
-                class="hero-shape-delay pointer-events-none absolute bottom-24 left-[18%] w-24 h-24 border border-slate-200/70">
+                class="hero-shape-delay pointer-events-none z-0 absolute bottom-24 left-[18%] w-24 h-24 border border-slate-200/70">
             </div>
             <div
-                class="hero-shape pointer-events-none absolute -right-24 top-1/3 w-96 h-96 rounded-full border border-slate-100">
+                class="hero-shape pointer-events-none z-0 absolute -right-24 top-1/3 w-96 h-96 rounded-full border border-slate-100">
             </div>
-            <h1 class="text-5xl sm:text-7xl md:text-[5.5rem] font-extrabold tracking-tight leading-[1.06]">
+            <h1 class="relative z-10 text-5xl sm:text-7xl md:text-[5.5rem] font-extrabold tracking-tight leading-[1.06]">
                 <span class="hero-title-line gradient-title">IEEE IGIT Sarang</span>
                 <span class="hero-title-line block text-[#06152b] mt-2">Student Branch</span>
             </h1>
-            <p class="hero-copy mt-7 max-w-2xl text-base sm:text-lg text-slate-500 font-medium leading-relaxed">
+            <p class="relative z-10 hero-copy mt-7 max-w-2xl text-base sm:text-lg text-slate-500 font-medium leading-relaxed">
                 Fostering innovation, technical excellence and professional development, under IEEE Bhubaneswar Section
                 (Region
                 10).
             </p>
-            <div class="hero-action mt-10">
+            <div class="relative z-10 hero-action mt-10">
                 <a href="#about"
                     class="inline-flex px-9 py-4 rounded-full text-white text-sm sm:text-base font-semibold bg-gradient-to-br from-[#003b95] to-[#001f4d] shadow-xl shadow-blue-900/25">
                     Explore Our Journey
@@ -175,27 +175,24 @@
                     </p>
                 </div>
                 <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <div class="reveal rounded-2xl bg-white border border-slate-100 p-5 font-semibold">Computer Society
-                    </div>
-                    <div class="reveal rounded-2xl bg-white border border-slate-100 p-5 font-semibold">Communications
-                        Society
-                    </div>
-                    <div class="reveal rounded-2xl bg-white border border-slate-100 p-5 font-semibold">Sensors Council
-                    </div>
-                    <div class="reveal rounded-2xl bg-white border border-slate-100 p-5 font-semibold">Biometrics
-                        Council</div>
-                    <div class="reveal rounded-2xl bg-white border border-slate-100 p-5 font-semibold">Systems, Man, and
-                        Cybernetics Society</div>
-                    <div class="reveal rounded-2xl bg-white border border-slate-100 p-5 font-semibold">Nanotechnology
-                        Council
-                    </div>
-                    <div class="reveal rounded-2xl bg-white border border-slate-100 p-5 font-semibold">Vehicular
-                        Technology
-                        Society</div>
-                    <div class="reveal rounded-2xl bg-white border border-slate-100 p-5 font-semibold">Education Society
-                    </div>
-                    <div class="reveal rounded-2xl bg-white border border-slate-100 p-5 font-semibold">Young
-                        Professionals</div>
+                    <a href="https://www.computer.org/" target="_blank" rel="noopener noreferrer"
+                        class="reveal block rounded-2xl bg-white border border-slate-100 p-5 font-semibold text-slate-900 shadow-sm transition hover:border-blue-200 hover:text-blue-700 hover:shadow-md">Computer Society</a>
+                    <a href="https://www.comsoc.org/" target="_blank" rel="noopener noreferrer"
+                        class="reveal block rounded-2xl bg-white border border-slate-100 p-5 font-semibold text-slate-900 shadow-sm transition hover:border-blue-200 hover:text-blue-700 hover:shadow-md">Communications Society</a>
+                    <a href="https://ieee-sensors.org/" target="_blank" rel="noopener noreferrer"
+                        class="reveal block rounded-2xl bg-white border border-slate-100 p-5 font-semibold text-slate-900 shadow-sm transition hover:border-blue-200 hover:text-blue-700 hover:shadow-md">Sensors Council</a>
+                    <a href="https://ieee-biometrics.org/" target="_blank" rel="noopener noreferrer"
+                        class="reveal block rounded-2xl bg-white border border-slate-100 p-5 font-semibold text-slate-900 shadow-sm transition hover:border-blue-200 hover:text-blue-700 hover:shadow-md">Biometrics Council</a>
+                    <a href="https://www.ieeesmc.org/" target="_blank" rel="noopener noreferrer"
+                        class="reveal block rounded-2xl bg-white border border-slate-100 p-5 font-semibold text-slate-900 shadow-sm transition hover:border-blue-200 hover:text-blue-700 hover:shadow-md">Systems, Man, and Cybernetics Society</a>
+                    <a href="https://ieeenano.org/" target="_blank" rel="noopener noreferrer"
+                        class="reveal block rounded-2xl bg-white border border-slate-100 p-5 font-semibold text-slate-900 shadow-sm transition hover:border-blue-200 hover:text-blue-700 hover:shadow-md">Nanotechnology Council</a>
+                    <a href="https://vtsociety.org/" target="_blank" rel="noopener noreferrer"
+                        class="reveal block rounded-2xl bg-white border border-slate-100 p-5 font-semibold text-slate-900 shadow-sm transition hover:border-blue-200 hover:text-blue-700 hover:shadow-md">Vehicular Technology Society</a>
+                    <a href="https://ieee-edusociety.org/" target="_blank" rel="noopener noreferrer"
+                        class="reveal block rounded-2xl bg-white border border-slate-100 p-5 font-semibold text-slate-900 shadow-sm transition hover:border-blue-200 hover:text-blue-700 hover:shadow-md">Education Society</a>
+                    <a href="https://yp.ieee.org/" target="_blank" rel="noopener noreferrer"
+                        class="reveal block rounded-2xl bg-white border border-slate-100 p-5 font-semibold text-slate-900 shadow-sm transition hover:border-blue-200 hover:text-blue-700 hover:shadow-md">Young Professionals</a>
                 </div>
             </div>
         </section>
